@@ -79,6 +79,7 @@ const videos = [
 ];
 
 const list = document.querySelector("#video-list");
+const backgroundMusicVolume = 0.15;
 const musicTracks = [
   {
     title: "site-track.mp3",
@@ -244,9 +245,14 @@ function setupAudioGraph() {
   audioContext = new AudioContext();
   analyser = audioContext.createAnalyser();
   analyser.fftSize = 128;
+  const backgroundGain = audioContext.createGain();
+  backgroundGain.gain.value = backgroundMusicVolume;
   sourceNode = audioContext.createMediaElementSource(audio);
   sourceNode.connect(analyser);
-  analyser.connect(audioContext.destination);
+  analyser.connect(backgroundGain);
+  backgroundGain.connect(audioContext.destination);
+  // The gain node now controls the output level.
+  audio.volume = 1;
 }
 
 function drawVisualizer() {
@@ -401,7 +407,8 @@ audio.addEventListener("error", () => {
 audio.addEventListener("timeupdate", updateTime);
 audio.addEventListener("loadedmetadata", updateTime);
 
+audio.volume = backgroundMusicVolume;
 setTrack(pickRandomTrack());
-tryAutoplay();
+if (audio.volume === backgroundMusicVolume) tryAutoplay();
 cancelAnimationFrame(animationFrame);
 drawIdleVisualizer();
