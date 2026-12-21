@@ -338,36 +338,15 @@ audio {
   gap: 12px;
 }
 
-#bio > p {
-  margin-bottom: 2px;
-}
-
-.bio-statement {
+.box.statement-page {
+  width: min(680px, calc(100% - 32px));
+  margin: 16px auto 24px;
+  padding: clamp(16px, 4vw, 32px);
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
-.bio-statement summary {
-  width: fit-content;
-  color: var(--link);
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.bio-statement summary:hover,
-.bio-statement summary:focus-visible {
-  color: #008000;
-}
-
-.bio-statement:not([open]) .bio-read-less,
-.bio-statement[open] .bio-read-more {
-  display: none;
-}
-
-.bio-statement h3 {
-  margin-top: 12px;
-}
-
-.bio-statement p:last-child {
+.statement-page p:last-child {
   margin-bottom: 0;
 }
 
